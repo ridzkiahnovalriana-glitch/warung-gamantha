@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { db } from '../firebase';
 import { collection, getDocs, addDoc, updateDoc, doc, serverTimestamp } from 'firebase/firestore';
 import { Search, Plus, Minus, ShoppingBag, Printer, CheckCircle2, X, Trash2 } from 'lucide-react';
+import { CategoryIconSvg } from './BrandIcons';
 
 const CATEGORIES = ['Semua', 'Sembako', 'Minuman', 'Rokok', 'Kebutuhan Rumah Tangga'];
 
@@ -111,13 +112,14 @@ export default function PosView() {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-300 ${
+              className={`inline-flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-300 ${
                 selectedCategory === cat
                   ? 'bg-rose-700 text-white shadow-md shadow-rose-700/30'
                   : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
               }`}
             >
-              {cat}
+              {cat !== 'Semua' && <CategoryIconSvg category={cat} className="w-3.5 h-3.5" />}
+              <span>{cat}</span>
             </button>
           ))}
         </div>
@@ -132,8 +134,9 @@ export default function PosView() {
             >
               <div>
                 <div className="flex justify-between items-start mb-1">
-                  <span className="text-[9px] font-bold tracking-wider text-rose-600 bg-rose-50 px-2 py-0.5 rounded">
-                    {product.category || 'UMUM'}
+                  <span className="inline-flex items-center space-x-1 text-[9px] font-bold tracking-wider text-rose-600 bg-rose-50 px-2 py-0.5 rounded">
+                    <CategoryIconSvg category={product.category || 'Sembako'} className="w-2.5 h-2.5" />
+                    <span>{product.category || 'UMUM'}</span>
                   </span>
                   {product.stock <= 5 && (
                     <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
